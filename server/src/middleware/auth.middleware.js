@@ -13,7 +13,7 @@ export async function requireAuth(req, res, next) {
       return res.status(401).json({ message: "Authentication token is required" });
     }
 
-    const payload = jwt.verify(token, jwtSecret);
+    const payload = jwt.verify(token, jwtSecret, { algorithms: ["HS256"] });
     const user = await User.findById(payload.sub);
 
     if (!user) {

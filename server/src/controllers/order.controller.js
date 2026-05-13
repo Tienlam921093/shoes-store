@@ -12,6 +12,8 @@ class OrderInputError extends Error {
 }
 
 export async function createOrder(req, res, next) {
+  const decrementedItems = [];
+
   try {
     const { customer, items } = req.body;
 
@@ -32,30 +34,42 @@ export async function createOrder(req, res, next) {
       });
     }
 
-    const productIds = items.map((item) => item.product);
-    const products = await Product.find({ _id: { $in: productIds } });
-    const productById = new Map(products.map((product) => [product._id.toString(), product]));
+    const orderItems = [];
 
-    const orderItems = items.map((item) => {
-      const product = productById.get(item.product);
+    for (const item of items) {
+      const product = await Product.findOneAndUpdate(
+        { _id: item.product, stock: { $gte: item.quantity } },
+        { $inc: { stock: -item.quantity } },
+        { new: true }
+      );
+
       if (!product) {
+        const existingProduct = await Product.findById(item.product);
+        if (!existingProduct) {
+          throw new OrderInputError(
+            "Some cart items are no longer available. Clear your cart and add them again."
+          );
+        }
+
         throw new OrderInputError(
-          "Some cart items are no longer available. Clear your cart and add them again."
+          `${existingProduct.name} does not have enough stock`
         );
       }
-      if (product.stock < item.quantity) {
-        throw new OrderInputError(`${product.name} is out of stock`);
-      }
 
-      return {
+      decrementedItems.push({
+        product: product._id,
+        quantity: item.quantity,
+      });
+
+      orderItems.push({
         product: product._id,
         name: product.name,
         image: product.image,
         price: product.price,
         quantity: item.quantity,
         size: item.size,
-      };
-    });
+      });
+    }
 
     const totalAmount = orderItems.reduce(
       (sum, item) => sum + item.price * item.quantity,
@@ -69,14 +83,16 @@ export async function createOrder(req, res, next) {
       totalAmount,
     });
 
-    await Promise.all(
-      orderItems.map((item) =>
-        Product.findByIdAndUpdate(item.product, { $inc: { stock: -item.quantity } })
-      )
-    );
-
     res.status(201).json({ order });
   } catch (error) {
+    if (decrementedItems.length > 0) {
+      await Promise.allSettled(
+        decrementedItems.map((item) =>
+          Product.findByIdAndUpdate(item.product, { $inc: { stock: item.quantity } })
+        )
+      );
+    }
+
     if (error.statusCode) {
       res.status(error.statusCode);
     }

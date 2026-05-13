@@ -21,12 +21,14 @@ export function storeAuth(token, user) {
   window.dispatchEvent(new Event(authChangedEvent));
 }
 
-const apiCandidates = [
-  import.meta.env.VITE_API_URL,
-  "http://localhost:5000/api",
-  "http://localhost:5001/api",
-  "http://localhost:5002/api",
-].filter(Boolean);
+const apiCandidates = Array.from(
+  new Set([
+    "http://localhost:5001/api",
+    import.meta.env.VITE_API_URL,
+    "http://localhost:5000/api",
+    "http://localhost:5002/api",
+  ].filter(Boolean))
+);
 
 export const api = axios.create({
   baseURL: apiCandidates[0],
@@ -45,12 +47,13 @@ api.interceptors.response.use(
   async (error) => {
     const config = error.config;
     const isNetworkError = !error.response;
+    const isWrongLocalApi = error.response?.status === 404;
 
     if (error.response?.status === 401 && !config?.url?.includes("/auth/login")) {
       clearStoredAuth();
     }
 
-    if (!config || !isNetworkError || config.__apiFallbackTried) {
+    if (!config || (!isNetworkError && !isWrongLocalApi) || config.__apiFallbackTried) {
       return Promise.reject(error);
     }
 

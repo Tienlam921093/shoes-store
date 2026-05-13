@@ -69,7 +69,8 @@ test("createOrder rejects invalid cart product ids without database lookup", asy
 });
 
 test("createOrder marks stale cart products as a bad request", async (t) => {
-  t.mock.method(Product, "find", async () => []);
+  t.mock.method(Product, "findOneAndUpdate", async () => null);
+  t.mock.method(Product, "findById", async () => null);
 
   const req = {
     body: {

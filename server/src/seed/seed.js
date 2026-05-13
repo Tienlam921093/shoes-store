@@ -5,7 +5,6 @@ import dotenv from "dotenv";
 import { connectDatabase } from "../config/database.js";
 import { Product } from "../models/Product.js";
 import { User } from "../models/User.js";
-import { Order } from "../models/Order.js";
 
 dotenv.config();
 
@@ -99,18 +98,35 @@ const adminEmail = process.env.SEED_ADMIN_EMAIL || "admin@shoestore.dev";
 const adminPassword = process.env.SEED_ADMIN_PASSWORD || crypto.randomBytes(12).toString("base64url");
 
 await connectDatabase(process.env.MONGODB_URI || "mongodb://localhost:27017/shoes_store");
-await Promise.all([Product.deleteMany({}), User.deleteMany({}), Order.deleteMany({})]);
-await Product.insertMany(products);
-await User.create({
-  name: "Demo Admin",
-  email: adminEmail,
-  password: adminPassword,
-  role: "admin",
-});
 
-console.log("Seed completed: products and admin account created");
+await Promise.all(
+  products.map((product) =>
+    Product.findOneAndUpdate(
+      { slug: product.slug },
+      { $set: product },
+      { upsert: true, new: true, runValidators: true }
+    )
+  )
+);
+
+const existingAdmin = await User.findOne({ email: adminEmail });
+if (!existingAdmin) {
+  await User.create({
+    name: "Demo Admin",
+    email: adminEmail,
+    password: adminPassword,
+    role: "admin",
+  });
+} else if (existingAdmin.role !== "admin") {
+  existingAdmin.role = "admin";
+  await existingAdmin.save();
+}
+
+console.log("Seed completed: products upserted and admin account ensured");
 console.log(`Admin email: ${adminEmail}`);
-if (process.env.SEED_ADMIN_PASSWORD) {
+if (existingAdmin) {
+  console.log("Admin account already existed; password was not changed");
+} else if (process.env.SEED_ADMIN_PASSWORD) {
   console.log("Admin password loaded from SEED_ADMIN_PASSWORD");
 } else {
   console.log(`Generated one-time admin password: ${adminPassword}`);
