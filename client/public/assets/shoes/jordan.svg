@@ -1,0 +1,7 @@
+<!-- Language: SVG/XML. Frameworks/Libraries: Browser-native SVG asset for React/Vite frontend. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-label="Air Jordan 1 Mid">
+  <rect width="420" height="300" fill="#f6f7f9"/>
+  <path d="M116 83c44 10 82 8 115-6 12 42 18 77 61 105 30 19 66 24 94 41 23 14 23 38 2 50-17 10-43 13-79 13H91c-42 0-68-16-74-36-6-21 17-44 60-44 34 0 48-41 39-123Z" fill="#fff" stroke="#111" stroke-width="8"/>
+  <path d="M121 99c34 54 70 84 120 101" stroke="#b42318" stroke-width="16" stroke-linecap="round"/>
+  <path d="M105 226h232" stroke="#111" stroke-width="10" stroke-linecap="round"/>
+</svg>

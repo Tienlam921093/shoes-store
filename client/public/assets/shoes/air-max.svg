@@ -1,0 +1,8 @@
+<!-- Language: SVG/XML. Frameworks/Libraries: Browser-native SVG asset for React/Vite frontend. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-label="Nike Air Max Pulse">
+  <rect width="420" height="300" fill="#f6f7f9"/>
+  <path d="M75 182c54 3 98-6 137-39 24-20 34-44 65-31 36 15 58 49 101 62 30 9 42 28 28 47-10 14-33 20-68 20H91c-38 0-61-16-65-34-3-14 15-27 49-25Z" fill="#fff" stroke="#141414" stroke-width="8"/>
+  <path d="M120 192h178" stroke="#3b7c6e" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="245" cy="139" r="7" fill="#141414"/>
+  <circle cx="270" cy="151" r="7" fill="#141414"/>
+</svg>

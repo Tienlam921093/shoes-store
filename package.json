@@ -1,0 +1,32 @@
+{
+  "name": "l0-js-shoes-store-fullstack",
+  "version": "2.0.0",
+  "description": "Full-stack shoes store demo for CV: React frontend, Express REST API, MongoDB, JWT, Docker, Bootstrap and chatbot.",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "test": "npm --prefix server test",
+    "seed": "npm --prefix server run seed",
+    "demo:windows": "powershell -ExecutionPolicy Bypass -File scripts/start-demo.ps1",
+    "legacy:json-server": "json-server --watch db.json --port 3000"
+  },
+  "keywords": [
+    "react",
+    "express",
+    "mongodb",
+    "jwt",
+    "docker",
+    "shoes-store"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "concurrently": "^9.1.2",
+    "json-server": "^1.0.0-beta.3"
+  },
+  "devDependencies": {}
+}

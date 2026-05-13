@@ -1,0 +1,15 @@
+<!-- Language: SVG/XML. Frameworks/Libraries: Browser-native SVG asset for React/Vite frontend. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="Sneaker display">
+  <rect width="1200" height="700" fill="#202124"/>
+  <rect x="0" y="438" width="1200" height="262" fill="#f2f4f7"/>
+  <path d="M280 411c126 11 215-17 286-91 31-32 53-64 95-52 67 19 124 104 217 132 82 24 165 20 215 55 25 18 35 56 14 83-17 22-55 30-112 30H281c-74 0-126-22-139-60-15-43 42-105 138-97Z" fill="#fff"/>
+  <path d="M283 412c126 10 213-18 283-91 31-32 53-65 94-53 67 19 123 103 216 131 82 24 164 20 214 55 24 17 35 55 14 82-17 22-55 30-111 30H282c-73 0-125-22-138-59-15-42 43-104 139-95Z" fill="#e7eaee"/>
+  <path d="M193 500h891c20 0 31 23 18 38-21 25-56 37-105 37H282c-58 0-99-15-123-45-11-14 16-30 34-30Z" fill="#111"/>
+  <path d="M360 400c94-2 155-32 208-87" fill="none" stroke="#151515" stroke-width="24" stroke-linecap="round"/>
+  <path d="M635 320c47 28 97 60 149 83" fill="none" stroke="#3b7c6e" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="736" cy="350" r="12" fill="#151515"/>
+  <circle cx="690" cy="323" r="12" fill="#151515"/>
+  <circle cx="646" cy="302" r="12" fill="#151515"/>
+  <path d="M504 439h384" stroke="#151515" stroke-width="10" stroke-linecap="round"/>
+  <path d="M327 457h124" stroke="#3b7c6e" stroke-width="12" stroke-linecap="round"/>
+</svg>

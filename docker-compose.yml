@@ -1,0 +1,46 @@
+# Language: YAML
+# Tools/Frameworks/Libraries: Docker Compose, MongoDB, Node.js, Express, React/Vite
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: shoes-store-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  server:
+    build:
+      context: .
+      dockerfile: docker/server.Dockerfile
+    container_name: shoes-store-server
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      CLIENT_URL: http://localhost:5173
+      MONGODB_URI: mongodb://mongo:27017/shoes_store
+      JWT_SECRET: docker-demo-secret-change-me
+      JWT_EXPIRES_IN: 7d
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongo
+
+  client:
+    build:
+      context: .
+      dockerfile: docker/client.Dockerfile
+      args:
+        VITE_API_URL: http://localhost:5000/api
+    container_name: shoes-store-client
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - server
+
+volumes:
+  mongo-data:

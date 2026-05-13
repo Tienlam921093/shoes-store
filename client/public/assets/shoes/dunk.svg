@@ -1,0 +1,7 @@
+<!-- Language: SVG/XML. Frameworks/Libraries: Browser-native SVG asset for React/Vite frontend. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-label="Nike Dunk Low Retro">
+  <rect width="420" height="300" fill="#f6f7f9"/>
+  <path d="M60 192c62 0 110-16 152-54 23-21 48-31 72-10 29 25 51 48 93 61 30 9 39 36 18 50-15 11-41 15-82 15H87c-48 0-72-17-73-34-1-15 15-28 46-28Z" fill="#fff" stroke="#111" stroke-width="8"/>
+  <path d="M147 170c37 22 85 26 139 8" fill="none" stroke="#b42318" stroke-width="14" stroke-linecap="round"/>
+  <path d="M96 206h245" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+</svg>

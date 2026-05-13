@@ -1,0 +1,262 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "avatar": "/L0-JS/img/img1.png",
+      "name": "nike air max",
+      "price": 1000,
+      "buyQuantity": 1,
+      "totalQuantity": 5
+    },
+    {
+      "id": "2",
+      "avatar": "/L0-JS/img/img2.png",
+      "name": "nike air force",
+      "price": 1500,
+      "buyQuantity": 1,
+      "totalQuantity": 20
+    },
+    {
+      "id": "3",
+      "avatar": "/L0-JS/img/img3.png",
+      "name": "nike jordan",
+      "price": 2000,
+      "buyQuantity": 1,
+      "totalQuantity": 30
+    },
+    {
+      "id": "4",
+      "avatar": "/L0-JS/img/img4.png",
+      "name": "nike blazer",
+      "price": 2500,
+      "buyQuantity": 1,
+      "totalQuantity": 38
+    },
+    {
+      "id": "5",
+      "avatar": "/L0-JS/img/img5.png",
+      "name": "nike dunk",
+      "price": 3000,
+      "buyQuantity": 1,
+      "totalQuantity": 50
+    },
+    {
+      "id": "6",
+      "avatar": "/L0-JS/img/img6.png",
+      "name": "nike react",
+      "price": 3500,
+      "buyQuantity": 1,
+      "totalQuantity": 60
+    },
+    {
+      "id": "7",
+      "avatar": "/L0-JS/img/img7.png",
+      "name": "nike cortez",
+      "price": 2000,
+      "buyQuantity": 1,
+      "totalQuantity": 15
+    },
+    {
+      "id": "8",
+      "avatar": "/L0-JS/img/img8.png",
+      "name": "nike p-6000",
+      "price": 5000,
+      "buyQuantity": 1,
+      "totalQuantity": 59
+    }
+  ],
+  "orders": [
+    {
+      "id": "YlM8",
+      "customerInfo": [
+        {
+          "fullName": "doan da",
+          "phoneNumber": "0918123244",
+          "address": "Số nhà 12212, Phường Minh Nông, Thành phố Việt Trì, Tỉnh Phú Thọ",
+          "message": "1232"
+        }
+      ],
+      "orderDate": "26/5/2025",
+      "orderInfo": [
+        {
+          "idSP": "1",
+          "avatar": "/img/img1.png",
+          "name": "nike air max",
+          "price": 1000,
+          "buyQuantity": 1,
+          "totalQuantity": 9
+        }
+      ],
+      "totalBuyQuantity": 1,
+      "totalMoney": 1000
+    },
+    {
+      "id": "SU2I",
+      "customerInfo": [
+        {
+          "fullName": "Nguyễn Tiến Lâm",
+          "phoneNumber": "0912128213",
+          "address": "Số nhà 112, Phường Hương Gián, Thành phố Bắc Giang, Tỉnh Bắc Giang",
+          "message": "123123"
+        }
+      ],
+      "orderDate": "26/5/2025",
+      "orderInfo": [
+        {
+          "idSP": "1",
+          "avatar": "/img/img1.png",
+          "name": "nike air max",
+          "price": 1000,
+          "buyQuantity": 1,
+          "totalQuantity": 8
+        }
+      ],
+      "totalBuyQuantity": 1,
+      "totalMoney": 1000
+    },
+    {
+      "id": "924w",
+      "customerInfo": [
+        {
+          "fullName": "Nguyễn Lâm",
+          "phoneNumber": "0310398289",
+          "address": "Số nhà gh5,ct17, Phường Tân Mỹ, Thành phố Bắc Giang, Tỉnh Bắc Giang",
+          "message": "2121321"
+        }
+      ],
+      "orderDate": "26/5/2025",
+      "orderInfo": [
+        {
+          "idSP": "1",
+          "avatar": "/img/img1.png",
+          "name": "nike air max",
+          "price": 1000,
+          "buyQuantity": 1,
+          "totalQuantity": 7
+        }
+      ],
+      "totalBuyQuantity": 1,
+      "totalMoney": 1000
+    },
+    {
+      "id": "KXxo",
+      "customerInfo": [
+        {
+          "fullName": "Đỗ Hùng",
+          "phoneNumber": "0310398281",
+          "address": "Số nhà 132, Phường Âu Cơ, Thị xã Phú Thọ, Tỉnh Phú Thọ",
+          "message": "1231"
+        }
+      ],
+      "orderDate": "26/5/2025",
+      "orderInfo": [
+        {
+          "idSP": "1",
+          "avatar": "/img/img1.png",
+          "name": "nike air max",
+          "price": 1000,
+          "buyQuantity": 1,
+          "totalQuantity": 6
+        }
+      ],
+      "totalBuyQuantity": 1,
+      "totalMoney": 1000
+    },
+    {
+      "id": "DaT6",
+      "customerInfo": [
+        {
+          "fullName": "Đỗ Nam",
+          "phoneNumber": "0910912123",
+          "address": "Số nhà 1212, Xã Hữu Lễ, Huyện Văn Quan, Tỉnh Lạng Sơn",
+          "message": "sadfds"
+        }
+      ],
+      "orderDate": "27/5/2025",
+      "orderInfo": [
+        {
+          "idSP": "1",
+          "avatar": "/img/img1.png",
+          "name": "nike air max",
+          "price": 1000,
+          "buyQuantity": 1,
+          "totalQuantity": 5
+        }
+      ],
+      "totalBuyQuantity": 1,
+      "totalMoney": 1000
+    },
+    {
+      "id": "zae2",
+      "customerInfo": [
+        {
+          "fullName": "Đỗ Nam",
+          "phoneNumber": "0982181911",
+          "address": "Số nhà 809, Phường Phúc Xá, Quận Ba Đình, Thành phố Hà Nội",
+          "message": "1221"
+        }
+      ],
+      "orderDate": "31/5/2025",
+      "orderInfo": [
+        {
+          "idSP": "4",
+          "avatar": "/L0-JS/img/img4.png",
+          "name": "nike blazer",
+          "price": 2500,
+          "buyQuantity": 1,
+          "totalQuantity": 39
+        }
+      ],
+      "totalBuyQuantity": 1,
+      "totalMoney": 2500
+    },
+    {
+      "id": "Ei16",
+      "customerInfo": [
+        {
+          "fullName": "Đỗ 2135123",
+          "phoneNumber": "0310398281",
+          "address": "Số nhà 98, Phường Cẩm Trung, Thành phố Cẩm Phả, Tỉnh Quảng Ninh",
+          "message": "123312"
+        }
+      ],
+      "orderDate": "31/5/2025",
+      "orderInfo": [
+        {
+          "idSP": "4",
+          "avatar": "/L0-JS/img/img4.png",
+          "name": "nike blazer",
+          "price": 2500,
+          "buyQuantity": 1,
+          "totalQuantity": 38
+        }
+      ],
+      "totalBuyQuantity": 1,
+      "totalMoney": 2500
+    },
+    {
+      "id": "2zTu",
+      "customerInfo": [
+        {
+          "fullName": "Nguyễn Lâm",
+          "phoneNumber": "0310398289",
+          "address": "Số nhà gh5,ct17, Phường Tân Mỹ, Thành phố Bắc Giang, Tỉnh Bắc Giang",
+          "message": ""
+        }
+      ],
+      "orderDate": "31/5/2025",
+      "orderInfo": [
+        {
+          "idSP": "8",
+          "avatar": "/L0-JS/img/img8.png",
+          "name": "nike p-6000",
+          "price": 5000,
+          "buyQuantity": 1,
+          "totalQuantity": 59
+        }
+      ],
+      "totalBuyQuantity": 1,
+      "totalMoney": 5000
+    }
+  ]
+}
